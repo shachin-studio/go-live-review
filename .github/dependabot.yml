@@ -4,3 +4,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+  # The demo app in evals/ is insecure on purpose: it is test input for the skill.
+  - package-ecosystem: npm
+    directory: /skills/go-live-review/evals/audit-vibe-coded-shop/files
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "*"
