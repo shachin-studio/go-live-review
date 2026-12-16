@@ -1,0 +1,22 @@
+{
+  "name": "software-launch-audit",
+  "version": "1.0.0",
+  "description": "Senior-engineer launch review for any software: plan it right before you build, then audit it against 66 checks (quality & SEO, attacks, auth & data, performance, deploy & monitoring) before you launch.",
+  "author": {
+    "name": "Shachin Singha",
+    "url": "https://github.com/shachin-singha"
+  },
+  "license": "MIT",
+  "keywords": [
+    "audit",
+    "security",
+    "launch",
+    "checklist",
+    "vibe-coding",
+    "seo",
+    "performance"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://github.com/shachin-studio/software-launch-audit",
+  "repository": "https://github.com/shachin-studio/software-launch-audit"
+}

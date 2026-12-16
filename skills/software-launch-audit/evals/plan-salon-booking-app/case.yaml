@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plan-salon-booking-app
+expected_outcome: |
+  A plan-mode blueprint in Bengali: profile flags, a simple safe stack with managed auth, requirements ordered before code / while building / before launch, customer data isolation, server-verified payments, admin protection, and a paste-able rules-for-the-AI block.

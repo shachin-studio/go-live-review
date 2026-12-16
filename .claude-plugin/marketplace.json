@@ -1,0 +1,16 @@
+{
+  "name": "software-launch-audit",
+  "description": "Software Launch Audit: plan mode and audit mode for any website or app, with 66 evidence-based checks.",
+  "owner": {
+    "name": "Shachin Studio",
+    "url": "https://github.com/shachin-studio"
+  },
+  "plugins": [
+    {
+      "name": "software-launch-audit",
+      "source": "./",
+      "description": "Plan mode and audit mode for any website or app: 66 checks, evidence-based verdicts, fixes only what you pick.",
+      "category": "security"
+    }
+  ]
+}

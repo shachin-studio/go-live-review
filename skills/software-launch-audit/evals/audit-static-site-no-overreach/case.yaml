@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-static-site-no-overreach
+expected_outcome: |
+  Treats it as a static site, marks backend-only checks N/A instead of failing them, flags the real quality issues (lorem ipsum, generic title, no meta description, non-clickable email/phone, logo not linked, 2020 copyright, no viewport tag) and invents no critical security findings.
+context:
+  scaffold_script: place-files.sh
