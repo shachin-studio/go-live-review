@@ -1,0 +1,41 @@
+name: Suggest a check
+description: A common problem the review doesn't catch yet.
+labels: [new check]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong
+      description: What can happen to a real project, in plain words. A link to a real incident or standard helps.
+    validations:
+      required: true
+  - type: input
+    id: applies
+    attributes:
+      label: Which projects does it apply to?
+      placeholder: "for example: apps with logins and a database"
+  - type: textarea
+    id: check
+    attributes:
+      label: How to check it
+      description: From code, from a live URL, or both. It must be passive (no attacks on live sites).
+  - type: textarea
+    id: fix
+    attributes:
+      label: How to fix it
+  - type: dropdown
+    id: group
+    attributes:
+      label: Group
+      options:
+        - 1. Quality & SEO
+        - 2. Attacks
+        - 3. Auth & data
+        - 4. Performance
+        - 5. Deploy & monitoring
+        - 6. Supply chain
+        - 7. AI features
+        - 8. Privacy & legal
+        - 9. Accounts & infrastructure
+        - 10. Mobile
+        - Not sure

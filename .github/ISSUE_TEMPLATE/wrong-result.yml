@@ -1,0 +1,32 @@
+name: Wrong or unclear result
+description: A false alarm, a missed problem, or advice that didn't work.
+labels: [bug]
+body:
+  - type: input
+    id: check
+    attributes:
+      label: Check ID
+      placeholder: "for example: A14"
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - It flagged something that isn't a problem
+        - It missed a real problem
+        - The fix was wrong or unclear
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What the review said, and what you expected. Remove any secrets, keys or private URLs first.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where you used it
+      placeholder: "for example: Claude Code, claude.ai, desktop app"

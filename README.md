@@ -1,5 +1,7 @@
 # Go-Live Review
 
+[![validate](https://github.com/shachin-studio/go-live-review/actions/workflows/validate.yml/badge.svg)](https://github.com/shachin-studio/go-live-review/actions/workflows/validate.yml) [![Latest release](https://img.shields.io/github/v/release/shachin-studio/go-live-review)](https://github.com/shachin-studio/go-live-review/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A free skill for Claude that acts as the senior engineer and security reviewer most solo builders and vibe coders never had.
 
 - **Plan mode:** before you build, it turns your idea into a blueprint with a short threat model. Security, data safety, speed and polish are then built in from day one.
@@ -140,13 +142,9 @@ claude plugin eval . --scaffold --allow-tools Write,Edit,Bash
 
 ## Contributing
 
-Found a check that's missing, or a false alarm? Open an issue or a pull request. Each check lists:
+Found a check that's missing, or a false alarm? Open an [issue](https://github.com/shachin-studio/go-live-review/issues/new/choose) or a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) explains how checks are written.
 
-- **Applies:** when the check is relevant
-- **Why:** why it matters
-- **Check:** how to verify it
-- **Fix:** how to fix it
-- **Severity:** its default severity
+Found a security problem in the skill itself? Please report it privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Changelog
 
