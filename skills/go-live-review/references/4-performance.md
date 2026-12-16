@@ -76,8 +76,8 @@ Why: Large files in the repo or the database bloat builds and backups; object st
 Check: big media in git, base64 files in the DB, no lifecycle/cleanup for temp files.
 Fix: object storage (R2, S3, Supabase Storage) behind a CDN; keep the repo lean.
 
-### P13 Front end performance and accessibility basics
+### P13 Front end weight
 Applies: site, mobile · Default: 🟡
-Why: A clean front end loads faster, ranks better and works for everyone, including keyboard and screen-reader users.
-Check: one `h1` per page and a logical heading order; images have `alt`; text contrast ≥ 4.5:1; focus visible; `lang` set; reduced-motion respected for heavy animation; no huge unused libraries.
-Fix: fix semantics and contrast, add alt text, tree-shake or drop heavy libraries.
+Why: Every kilobyte of JavaScript must be downloaded, parsed and run on the visitor's phone. Heavy bundles and many third-party scripts are the usual reason a site feels slow even on good connections. (Accessibility is Q21.)
+Check: total JS shipped per page (aim for under ~200 KB compressed on content sites); large libraries used for small jobs; duplicate libraries; third-party tags (chat widgets, trackers) loaded on every page; unused CSS; app bundle size and startup time on mobile.
+Fix: remove or replace heavy dependencies, split code per route, load third parties late or on interaction, purge unused CSS.

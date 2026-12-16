@@ -1,0 +1,9 @@
+{
+  "name": "helpdesk",
+  "private": true,
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "openai": "4.77.0"
+  }
+}

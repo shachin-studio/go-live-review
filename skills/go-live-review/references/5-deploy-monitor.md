@@ -1,4 +1,4 @@
-# Group 5: Deploy, recovery & monitoring (M01–M11)
+# Group 5: Deploy, recovery & monitoring (M01–M14)
 
 How changes reach users safely, how to undo them, and how you find out when something breaks before your users tell you.
 
@@ -69,3 +69,21 @@ Applies: always · Default: 🟡
 Why: A focused security pass catches what feature work misses. Many AI coding tools have one built in (Claude Code: `/security-review`), and this audit is one too.
 Check: has a security review been done since the last major change? Are its findings resolved?
 Fix: run a review before each launch or big feature, and re-run this audit after fixes.
+
+### M12 Incident response plan
+Applies: always · Default: 🟡 (🟠 for apps holding user data or money)
+Why: When a key leaks or the site is hacked, panic costs hours. A one-page plan written in advance turns a disaster into a checklist.
+Check: is there a written plan with: who decides; how to take the app offline or into maintenance mode; the list of secrets and where to rotate each one; how to revoke sessions; how to restore from backup; who must be told (users, payment provider, regulators where the law requires, for example within 72 hours under GDPR)?
+Fix: write `INCIDENT.md` (or a private doc) with these steps and the dashboard links; practice the key-rotation part once.
+
+### M13 Failure handling for dependencies and edge cases
+Applies: api, mobile, ai, payments · Default: 🟠
+Why: Third-party services time out, return errors or change. Code that assumes success hangs, double-charges, or "fails open" and skips a security check. OWASP's 2025 Top 10 added this as its own category (mishandling of exceptional conditions).
+Check: outbound calls have timeouts; retries are limited and only for safe (idempotent) operations; failures in auth, permission or payment checks deny instead of allowing; partial failures roll back (transactions); the UI shows a fallback when a non-critical service (maps, chat, AI) is down; unhandled promise rejections and exceptions are caught and logged.
+Fix: add timeouts and bounded retries, wrap multi-step writes in transactions, make security checks fail closed, design fallbacks for optional features.
+
+### M14 Previews and staging are protected
+Applies: always · Default: 🟠 (if previews hold real data or secrets), else 🟡
+Why: Preview and staging URLs are often public, indexed by Google, connected to production data, or running debug settings, which is a quiet back door and a source of duplicate-content SEO problems.
+Check: preview and staging deployments are behind a password or SSO, or at least `noindex`; they use test data and test keys (M04); old preview URLs and forgotten test deployments are removed.
+Fix: turn on the host's deployment protection or basic auth, add `X-Robots-Tag: noindex` to non-production, and use separate databases and keys.

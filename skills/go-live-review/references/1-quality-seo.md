@@ -1,4 +1,4 @@
-# Group 1: Quality & SEO (Q01–Q17)
+# Group 1: Quality & SEO (Q01–Q21)
 
 Whether the product works and looks professional. These rarely get anyone hacked, but they decide whether a visitor trusts it in the first ten seconds and whether search engines and link previews show it properly. For mobile apps, read "page" as "screen" and skip the web-only checks (Q08–Q10).
 
@@ -200,3 +200,68 @@ Each check lists, in order:
 - Anchor links (`#section`) point to existing ids.
 
 **Fix:** Remove or hide unfinished items until they are ready.
+
+### Q18 Search engine basics
+**Applies:** site · **Severity:** 🟡
+
+**Why:** Search engines need a map and permission to crawl. A forgotten `noindex`, or a `robots.txt` with `Disallow: /`, can make a site invisible on Google for months without anyone noticing.
+
+**Check:**
+- `robots.txt` exists and doesn't block the real site.
+- A `sitemap.xml` lists the real pages and is referenced in `robots.txt`.
+- No production page carries `noindex` by accident.
+- Structured data (JSON-LD) is valid where useful: Organization, Person, Product, FAQ, Article.
+
+**Fix:** Generate the sitemap at build time, reference it in `robots.txt`, and remove stray `noindex`. Validate structured data with a rich results test.
+
+### Q19 Analytics and conversion tracking work
+**Applies:** site, mobile (when the owner wants to measure results) · **Severity:** 🟡
+
+**Why:** Launching without working measurement means flying blind: no idea which pages, ads or features bring customers. Broken tracking is very common after redesigns.
+
+**Check:**
+- The analytics tag loads once (not twice) on every page.
+- Key actions (sign-up, purchase, contact) fire events.
+- Tracking respects consent where required (L02).
+- The CSP allows the analytics domains, or the tags are silently blocked.
+
+**Fix:**
+- Install analytics in one place.
+- Define 3–5 key events and test each in the tool's debug view.
+- Align the tags with consent and CSP.
+
+### Q20 Works across browsers and devices
+**Applies:** site, mobile · **Severity:** 🟠 (if a key flow breaks), else 🟡
+
+**Why:** A layout or feature that works in desktop Chrome can break in iPhone Safari, which is a large share of mobile visitors. Common culprits are date inputs, `100vh`, newer CSS, and autoplay or clipboard rules.
+
+**Check:**
+- Test the key flows in Safari on iOS, Chrome on Android, and desktop Chrome, Safari, Firefox and Edge.
+- Check dark mode if the OS setting can affect the design.
+- Check sensible behavior on slow connections.
+
+**Fix:**
+- Use feature detection and fallbacks.
+- Use `dvh`/`svh` instead of `100vh` on mobile.
+- Test real devices or a device-testing service before launch.
+
+### Q21 Accessibility (WCAG 2.2 AA)
+**Applies:** site, mobile · **Severity:** 🟡 (🟠 where the law requires accessibility, for example public services or EU e-commerce under the European Accessibility Act)
+
+**Why:** About 1 in 6 people have a disability. Accessible products reach more customers, rank better and avoid legal risk.
+
+**Check:**
+- The whole site can be used with the keyboard alone, with a visible focus.
+- Form fields have labels.
+- Images have meaningful `alt` text.
+- Text contrast is at least 4.5:1.
+- Buttons and links have accessible names, and touch targets are at least 24×24px.
+- Heading order is logical, with one `h1` per page.
+- `lang` is set.
+- Motion respects `prefers-reduced-motion`.
+- Errors are announced to screen readers.
+
+**Fix:**
+- Fix semantics first (real buttons, labels, headings).
+- Then fix contrast and focus.
+- Test with the keyboard and a screen reader for the key flows.

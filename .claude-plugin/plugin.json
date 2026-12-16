@@ -1,22 +1,25 @@
 {
-  "name": "software-launch-audit",
-  "version": "1.0.0",
-  "description": "Senior-engineer launch review for any software: plan it right before you build, then audit it against 66 checks (quality & SEO, attacks, auth & data, performance, deploy & monitoring) before you launch.",
+  "name": "go-live-review",
+  "version": "1.1.0",
+  "description": "Production readiness and security review for any website or app: plan it right with a threat model, then audit it against 109 checks in 10 groups (quality & SEO, attacks, auth & data, performance, deploy, supply chain, AI features, privacy & legal, accounts & infrastructure, mobile), mapped to OWASP.",
   "author": {
     "name": "Shachin Singha",
     "url": "https://github.com/shachin-singha"
   },
   "license": "MIT",
   "keywords": [
-    "audit",
-    "security",
-    "launch",
-    "checklist",
+    "go-live",
+    "production-readiness",
+    "security-audit",
+    "launch-checklist",
+    "owasp",
     "vibe-coding",
+    "ai-security",
     "seo",
-    "performance"
+    "performance",
+    "privacy"
   ],
   "icon": ".claude-plugin/icon.png",
-  "homepage": "https://github.com/shachin-studio/software-launch-audit",
-  "repository": "https://github.com/shachin-studio/software-launch-audit"
+  "homepage": "https://github.com/shachin-studio/go-live-review",
+  "repository": "https://github.com/shachin-studio/go-live-review"
 }

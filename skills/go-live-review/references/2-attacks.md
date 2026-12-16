@@ -1,4 +1,4 @@
-# Group 2: Attacks (A01–A17)
+# Group 2: Attacks (A01–A23)
 
 How outsiders abuse the software: injecting code, guessing, flooding, cheating, stealing keys. The core rule behind most of them: **anything that comes from the browser or the app can be changed by the user.** Only the server decides what is allowed.
 
@@ -113,3 +113,39 @@ Applies: always · Default: 🟠 (🔴 for critical advisories in runtime code)
 Why: Most code in an app is other people's packages; known holes in them are public and scanned for.
 Check: `npm audit` / `pnpm audit` / `pip-audit` / `bundle audit`; is Dependabot or Renovate enabled; are packages wildly out of date. Separate build-time-only issues (lower risk) from runtime ones.
 Fix: update (avoid `--force` upgrades that cross major versions without testing), use overrides for transitive fixes, enable automated alerts.
+
+### A18 Server-side request forgery (SSRF)
+Applies: api (when the server fetches a URL a user supplied, such as link previews, image or file imports, webhooks the user configures, PDF or HTML renderers) · Default: 🔴
+Why: If the server fetches any URL it's given, an attacker points it at internal addresses (`http://169.254.169.254/` cloud metadata, `localhost`, private IPs) and reads secrets or internal services from inside your network.
+Check (code): find server-side `fetch`, `axios`, `requests`, `curl` and headless-browser calls that use user input; check for an allowlist of hosts or schemes, blocking of private, loopback and link-local IPs after DNS resolution, and limits on redirects.
+Fix: allowlist destinations where possible; otherwise resolve the host, reject private, loopback and metadata ranges, disable redirects or re-check after each one, set timeouts and size limits, and never return the raw response to the user.
+
+### A19 Cross-site request forgery (CSRF)
+Applies: auth (cookie-based sessions), forms · Default: 🟠
+Why: If login is a cookie, another website can make the user's browser send a request to yours ("change email", "transfer credits") and the cookie goes along automatically.
+Check (code): state-changing requests are never GET; session cookies use `SameSite=Lax` or `Strict`; forms or APIs that rely on cookies use CSRF tokens or check `Origin`; frameworks' built-in CSRF protection isn't disabled. Token-in-header APIs (Authorization: Bearer) are not affected.
+Fix: SameSite cookies, CSRF tokens or Origin checks on every state-changing endpoint, and no state changes on GET.
+
+### A20 Open redirects
+Applies: site, auth · Default: 🟡 (🟠 in login or OAuth flows)
+Why: `yoursite.com/login?next=https://evil.com` lets attackers use your trusted domain to send people to phishing pages, and in OAuth flows it can leak tokens.
+Check (code): parameters such as `next`, `redirect`, `returnTo`, `url`, `continue` are validated before redirecting.
+Fix: allow only relative paths (starting with a single `/`) or an allowlist of your domains.
+
+### A21 Path traversal and command injection
+Applies: api, uploads · Default: 🔴
+Why: `?file=../../.env` reads files outside the intended folder; user input placed in a shell command (`exec("convert " + name)`) runs the attacker's commands on your server.
+Check (code): file paths built from user input (`path.join(base, req.query.file)`) without normalizing and checking that the result stays inside the base folder; `exec`, `spawn` with `shell: true`, `os.system`, `subprocess(..., shell=True)` and backticks with user input; template engines rendering user-supplied templates.
+Fix: map ids to files instead of accepting paths; normalize and verify the prefix; call programs with argument arrays and no shell; never evaluate user-supplied templates or code.
+
+### A22 Password storage and cryptography
+Applies: auth, database · Default: 🔴 if passwords are stored weakly
+Why: When a database leaks, weakly stored passwords are cracked within hours and reused on other sites. Home-made crypto and predictable tokens fail quietly.
+Check (code): passwords are hashed with argon2id, bcrypt or scrypt (never MD5, SHA-1, SHA-256 alone, or reversible encryption); reset tokens, API keys and session ids come from a cryptographically secure random generator (`crypto.randomBytes`, `secrets`), not `Math.random`; sensitive fields (ID numbers, tokens to third parties) are encrypted at rest where appropriate; no custom encryption schemes; TLS verification isn't disabled in code (`rejectUnauthorized: false`, `verify=False`).
+Fix: use the auth provider or a standard library hash, secure random generators, the platform's encryption features, and remove any disabled TLS checks.
+
+### A23 SMS, email and API cost abuse
+Applies: forms, auth, ai, api · Default: 🟠 (🔴 for unauthenticated SMS sending)
+Why: Bots abuse "send code" and "invite" forms to send thousands of SMS to premium numbers (SMS pumping or toll fraud) or spam email through your account, and you get the bill and a damaged sender reputation.
+Check: rate limits per phone number, IP and account on OTP, invite and contact endpoints; CAPTCHA before sending; country allowlists for SMS; spend caps and alerts at the SMS, email and AI providers.
+Fix: rate limit and CAPTCHA every "send" action, restrict SMS countries, and set provider spend limits.

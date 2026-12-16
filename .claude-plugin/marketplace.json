@@ -1,15 +1,15 @@
 {
-  "name": "software-launch-audit",
-  "description": "Software Launch Audit: plan mode and audit mode for any website or app, with 66 evidence-based checks.",
+  "name": "shachin-studio",
+  "description": "Skills and plugins from Shachin Studio.",
   "owner": {
     "name": "Shachin Studio",
     "url": "https://github.com/shachin-studio"
   },
   "plugins": [
     {
-      "name": "software-launch-audit",
+      "name": "go-live-review",
       "source": "./",
-      "description": "Plan mode and audit mode for any website or app: 66 checks, evidence-based verdicts, fixes only what you pick.",
+      "description": "Go-Live Review: plan and audit any website or app before launch. 109 evidence-based checks in 10 groups, mapped to OWASP; fixes only what you pick.",
       "category": "security"
     }
   ]

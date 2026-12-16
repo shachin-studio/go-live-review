@@ -1,4 +1,4 @@
-# Group 3: Auth & data (D01–D08)
+# Group 3: Auth & data (D01–D09)
 
 Who can see and do what. This is where vibe-coded apps most often fail badly: everything looks fine for the owner, but any logged-in user (or anyone at all) can read or change other people's data. Recommend managed auth (Supabase Auth, Clerk, Firebase Auth, Auth0, Cognito) over hand-rolled login whenever possible.
 
@@ -51,3 +51,9 @@ Applies: admin, payments, multiuser · Default: 🟡 (🟠 for teams, money or r
 Why: When something goes wrong you need to know who changed what and when — for debugging, for disputes, and to spot a compromised account.
 Check: role changes, deletions, refunds, permission changes, exports and logins are recorded with actor, time, target and before/after; logs can't be edited by the actor. If content changes are committed to version control, that history can serve as the audit trail.
 Fix: an append-only `audit_log` table or the provider's audit logs; never log secrets or full card data.
+
+### D09 Social login and OAuth configuration
+Applies: auth (when "Sign in with Google/GitHub/Apple" or any OAuth/OIDC is used) · Default: 🟠
+Why: Small OAuth mistakes hand accounts to attackers: wildcard redirect URIs, missing `state`, trusting an email that the provider hasn't verified, or linking accounts by email automatically.
+Check: redirect URIs are exact (no wildcards, no open redirects, see A20); `state` and PKCE are used; ID tokens are verified (signature, audience, expiry); accounts are linked only on a verified email; client secrets stay on the server; the requested scopes are the minimum needed.
+Fix: use the auth provider's SDK defaults, register exact redirect URIs, require verified emails, and request minimal scopes.
